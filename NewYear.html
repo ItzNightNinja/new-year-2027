@@ -1,0 +1,847 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b20">
+<title>Hello 2027 | Made by Archit</title>
+
+<style>
+:root {
+  --bg1:#090b20;
+  --bg2:#211044;
+  --accent:#c5a4ff;
+  --accent2:#ff9ed8;
+  --text:#f8f3ff;
+  --panel:rgba(255,255,255,.09);
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 15%,#39205e 0,transparent 35%),
+    radial-gradient(circle at 85% 65%,#42204d 0,transparent 35%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow-x:hidden;
+  transition:background .5s;
+}
+
+body.sunset {
+  --bg1:#32152b;
+  --bg2:#8b3d4d;
+  --accent:#ffd18c;
+  --accent2:#ff9e9e;
+}
+
+body.neon {
+  --bg1:#061c20;
+  --bg2:#102c48;
+  --accent:#66ffe0;
+  --accent2:#b58aff;
+}
+
+body.galaxy {
+  --bg1:#08051f;
+  --bg2:#29105c;
+  --accent:#a9a7ff;
+  --accent2:#ff9ce6;
+}
+
+/* Permanent creator tag */
+.creator-tag {
+  position:fixed;
+  top:12px;
+  right:12px;
+  z-index:1000;
+  display:inline-flex;
+  align-items:center;
+  padding:10px 15px;
+  border-radius:30px;
+  background:rgba(15,10,32,.92);
+  border:1px solid var(--accent);
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  text-decoration:none;
+  box-shadow:0 0 18px rgba(197,164,255,.3);
+  backdrop-filter:blur(12px);
+  white-space:nowrap;
+}
+
+.creator-tag span {color:var(--accent)}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.4;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white 50%,transparent 60%),
+    radial-gradient(2px 2px at 70% 20%,white 50%,transparent 60%),
+    radial-gradient(2px 2px at 40% 80%,white 50%,transparent 60%),
+    radial-gradient(1px 1px at 85% 75%,white 50%,transparent 60%);
+  background-size:180px 180px;
+  animation:stars 18s linear infinite;
+}
+
+@keyframes stars {
+  from {transform:translateY(0)}
+  to {transform:translateY(-180px)}
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+@keyframes glow {
+  0%,100% {box-shadow:0 0 15px rgba(197,164,255,.15)}
+  50% {box-shadow:0 0 35px rgba(197,164,255,.4)}
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(18px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+header {
+  text-align:center;
+  padding:100px 20px 25px;
+  position:relative;
+}
+
+.small-heading {
+  color:var(--accent);
+  letter-spacing:3px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(42px,9vw,85px);
+  margin:18px 0 8px;
+  line-height:1;
+  background:linear-gradient(90deg,white,var(--accent),var(--accent2));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+header p {color:#d8cce8}
+
+.container {
+  width:min(900px,92%);
+  margin:auto;
+  position:relative;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:22px;
+  padding:28px;
+  margin:25px 0;
+  backdrop-filter:blur(14px);
+  animation:appear .7s ease both;
+}
+
+.panel h2 {
+  margin-top:0;
+  color:var(--accent);
+  font-size:27px;
+}
+
+.panel p {
+  line-height:1.8;
+  color:#e2d9ef;
+}
+
+.welcome {
+  text-align:center;
+  padding:40px 30px;
+  animation:glow 4s infinite;
+}
+
+.welcome .big {
+  font-size:18px;
+  line-height:1.9;
+}
+
+button,input,textarea,select {font:inherit}
+
+button {
+  border:0;
+  cursor:pointer;
+  padding:13px 21px;
+  border-radius:30px;
+  color:#171027;
+  font-weight:bold;
+  background:linear-gradient(100deg,var(--accent),var(--accent2));
+  transition:transform .2s,filter .2s;
+  margin:5px;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+button.secondary {
+  background:rgba(255,255,255,.12);
+  color:white;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+input,textarea,select {
+  width:100%;
+  padding:13px 15px;
+  margin:7px 0 15px;
+  border-radius:12px;
+  color:white;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.2);
+  outline:none;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--accent);
+}
+
+select option {color:black}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
+}
+
+label {
+  display:block;
+  color:#e7d9f7;
+  font-size:14px;
+  margin-top:8px;
+}
+
+.preview {
+  background:linear-gradient(140deg,#25133f,#54264f);
+  border:1px solid rgba(255,255,255,.25);
+  padding:28px;
+  border-radius:18px;
+  text-align:center;
+  margin-top:20px;
+  display:none;
+  overflow-wrap:anywhere;
+}
+
+.preview h3 {
+  font-size:26px;
+  color:#ffe0fa;
+}
+
+.preview .wish-message {
+  white-space:pre-wrap;
+  line-height:1.8;
+  font-size:17px;
+}
+
+.credit {
+  border-top:1px solid rgba(255,255,255,.2);
+  padding-top:14px;
+  margin-top:25px;
+  font-size:11px;
+  line-height:1.8;
+  color:#d4c6e2;
+}
+
+.crystal-area {
+  text-align:center;
+  padding:15px 0;
+}
+
+.crystal {
+  width:155px;
+  height:155px;
+  border-radius:50%;
+  margin:20px auto 25px;
+  display:grid;
+  place-items:center;
+  font-size:52px;
+  background:radial-gradient(circle at 35% 25%,#fff,#d8b9ff 12%,#8557c8 45%,#271447 75%);
+  box-shadow:0 0 35px #9b70e7,inset 0 0 20px white;
+  animation:float 3s ease-in-out infinite;
+  cursor:pointer;
+}
+
+.warning {
+  color:#ffc7e6;
+  font-size:14px;
+}
+
+.prediction-box {
+  display:none;
+  margin-top:20px;
+  padding:25px;
+  border-radius:16px;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.15);
+  animation:appear .5s ease;
+}
+
+.prediction-text {
+  font-size:20px;
+  line-height:1.8;
+  min-height:90px;
+}
+
+.progress {
+  height:5px;
+  background:rgba(255,255,255,.15);
+  border-radius:10px;
+  overflow:hidden;
+  margin:20px 0;
+}
+
+.progress div {
+  width:0;
+  height:100%;
+  background:var(--accent);
+  transition:width .4s;
+}
+
+.result-title {
+  font-size:24px;
+  color:var(--accent2);
+  margin:20px 0;
+}
+
+.theme-row {
+  text-align:center;
+  margin:20px 0;
+}
+
+footer {
+  text-align:center;
+  padding:45px 15px 35px;
+  color:#cbbbdc;
+  font-size:13px;
+  line-height:1.9;
+}
+
+footer strong {color:var(--accent)}
+
+.hidden {display:none!important}
+
+@media(max-width:600px) {
+  .creator-tag {
+    top:9px;
+    right:9px;
+    padding:8px 11px;
+    font-size:11px;
+  }
+
+  header {padding:85px 15px 20px}
+  header p {font-size:14px}
+  .panel {padding:21px}
+  .welcome {padding:30px 20px}
+  .welcome .big {font-size:16px}
+  .panel h2 {font-size:23px}
+  .prediction-text {font-size:18px}
+  button {max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<a class="creator-tag" href="#top">
+  Made by <span>&nbsp;@Itz_NightNinja</span>
+</a>
+
+<div id="top"></div>
+
+<header>
+  <div class="small-heading">A new year. A new chapter.</div>
+  <h1>HELLO 2027</h1>
+  <p>One more year, a few more memories, and hopefully fewer regrets.</p>
+</header>
+
+<main class="container">
+
+<section class="panel welcome">
+  <div class="small-heading">A little message from me</div>
+  <h2>Before we begin...</h2>
+
+  <p class="big">
+    Happy New Year 2027!<br><br>
+
+    I genuinely hope this year turns out to be a good one for you.
+    I hope you get closer to the things you've been working towards,
+    meet some good people, make memories worth keeping and find
+    happiness in the little things too.<br><br>
+
+    And if last year didn't go exactly as planned, that's okay.
+    We don't have to have everything figured out right now.
+    There's always another chance to start again, try something
+    different and do a little better.<br><br>
+
+    Take care of yourself, enjoy the year and make it count.
+    Wishing you a really wonderful 2027!
+  </p>
+</section>
+
+<div class="theme-row">
+  <span class="small-heading">Choose your atmosphere</span><br>
+  <button class="secondary" onclick="setTheme('default')">Midnight</button>
+  <button class="secondary" onclick="setTheme('neon')">Neon</button>
+  <button class="secondary" onclick="setTheme('sunset')">Sunset</button>
+  <button class="secondary" onclick="setTheme('galaxy')">Galaxy</button>
+</div>
+
+<section class="panel" id="wishCreator">
+  <div class="small-heading">Make something personal</div>
+  <h2>Create Your Own Wish</h2>
+
+  <p>
+    Got someone in mind? Create a little New Year message for them.
+    It doesn't have to be perfect. Sometimes a few honest words
+    mean more than a long paragraph.
+  </p>
+
+  <label for="toName">Who are you sending this to?</label>
+  <input id="toName" placeholder="Their name" maxlength="60">
+
+  <label for="fromName">Your name</label>
+  <input id="fromName" placeholder="Your name (optional)" maxlength="60">
+
+  <label for="wishStyle">Pick a writing style</label>
+  <select id="wishStyle">
+    <option value="friendly">Warm and friendly</option>
+    <option value="funny">Funny and casual</option>
+    <option value="motivational">Encouraging</option>
+    <option value="simple">Short and sweet</option>
+    <option value="savage">Funny and playful</option>
+  </select>
+
+  <label for="customWish">Add your own message (optional)</label>
+  <textarea id="customWish" maxlength="700"
+    placeholder="Write something you'd actually say to them..."></textarea>
+
+  <button onclick="createWish()">Create my wish</button>
+
+  <div class="preview" id="wishPreview">
+    <div class="small-heading">A message for you</div>
+    <h3 id="previewTitle"></h3>
+    <p class="wish-message" id="previewMessage"></p>
+    <p id="previewSender"></p>
+
+    <div class="credit">
+      © 2026–2027 All Rights Reserved.<br>
+      Originally created by @Itz_NightNinja (Archit).<br>
+      This wish was created using the original website by @Itz_NightNinja.
+    </div>
+  </div>
+
+  <div id="wishActions" class="hidden">
+    <button onclick="shareWish()">Share wish</button>
+    <button class="secondary" onclick="copyWish()">Copy wish</button>
+    <button class="secondary" onclick="downloadWish()">Download wish card</button>
+  </div>
+
+  <p id="wishStatus" aria-live="polite"></p>
+</section>
+
+<section class="panel crystal-area" id="predictionGame">
+  <div class="small-heading">A little look into the future</div>
+  <h2>Your predictions for the new year (2027)</h2>
+
+  <div class="crystal" onclick="startPredictions()">?</div>
+
+  <p>
+    Okay, let's have a little fun. This crystal ball is going to
+    make five predictions about your 2027. Some might feel oddly
+    familiar. Some might make absolutely no sense.
+  </p>
+
+  <p class="warning">
+    Just a fun little game. The crystal ball is not responsible
+    for your life decisions.
+  </p>
+
+  <div id="predictionIntro">
+    <h3>Ready to see what 2027 has in store?</h3>
+    <p>Take a breath, focus on the year ahead and let's see...</p>
+    <button onclick="startPredictions()">Let's find out</button>
+  </div>
+
+  <div class="prediction-box" id="predictionBox">
+    <div class="small-heading" id="predictionCounter">Prediction 1 of 5</div>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <p class="prediction-text" id="predictionText"></p>
+
+    <button id="nextPrediction" onclick="nextPrediction()">
+      Show me the next one
+    </button>
+
+    <div id="finalResult" class="hidden">
+      <div class="result-title" id="finalTitle"></div>
+      <p>
+        And that's your very unofficial 2027 report.
+        Take the good bits, laugh at the rest, and make the year your own.
+      </p>
+      <button onclick="sharePredictions()">Share my predictions</button>
+      <button class="secondary" onclick="startPredictions()">Try again</button>
+    </div>
+
+    <div class="credit">
+      © 2026–2027 All Rights Reserved.<br>
+      Originally created by @Itz_NightNinja (Archit).<br>
+      Predictions generated using the original website by @Itz_NightNinja.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Made by <strong>@Itz_NightNinja (Archit)</strong><br>
+  © 2026–2027 All Rights Reserved.<br>
+  An original little corner of the internet, created for 2027.
+</footer>
+
+<script>
+let currentWishText = "";
+let currentPredictions = [];
+let predictionIndex = 0;
+let finalPredictionTitle = "";
+
+function setTheme(theme) {
+  document.body.className = theme === "default" ? "" : theme;
+}
+
+const wishes = {
+  friendly:
+    "I hope this year brings you plenty of good moments, new experiences and reasons to smile. It's been nice having you around, and I hope 2027 is a really good year for you. Happy New Year!",
+
+  funny:
+    "Happy New Year! I hope you achieve everything you have planned, remember all your passwords and somehow become a morning person. No promises, though. Have a brilliant 2027!",
+
+  motivational:
+    "I hope 2027 gives you the courage to go after the things you keep putting off. Take your time, trust your efforts and don't be too hard on yourself along the way. You've got this. Happy New Year!",
+
+  simple:
+    "Wishing you a happy, peaceful and memorable 2027. Hope you stay healthy, keep smiling and have many good things to look forward to. Happy New Year!",
+
+  savage:
+    "New year, new opportunities and hopefully a little more discipline this time. Jokes aside, I really hope things work out for you. Have a great 2027!"
+};
+
+function createWish() {
+  const to = document.getElementById("toName").value.trim();
+  const from = document.getElementById("fromName").value.trim();
+  const style = document.getElementById("wishStyle").value;
+  const custom = document.getElementById("customWish").value.trim();
+
+  if (!to) {
+    alert("Add the person's name first!");
+    document.getElementById("toName").focus();
+    return;
+  }
+
+  const message = custom || wishes[style];
+
+  document.getElementById("previewTitle").textContent =
+    "Happy New Year, " + to + "!";
+
+  document.getElementById("previewMessage").textContent = message;
+
+  document.getElementById("previewSender").textContent =
+    from ? "Take care, " + from : "Wishing you the best!";
+
+  currentWishText =
+    "HAPPY NEW YEAR 2027!\n\n" +
+    "Dear " + to + ",\n\n" +
+    message + "\n\n" +
+    (from ? "Take care, " + from : "Wishing you the best!") +
+    "\n\n© 2026–2027 All Rights Reserved." +
+    "\nOriginally created by @Itz_NightNinja (Archit)." +
+    "\nThis wish was created using the original website by @Itz_NightNinja.";
+
+  document.getElementById("wishPreview").style.display = "block";
+  document.getElementById("wishActions").classList.remove("hidden");
+  document.getElementById("wishStatus").textContent =
+    "There you go! Your wish is ready.";
+
+  document.getElementById("wishPreview").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+async function copyWish() {
+  await copyText(currentWishText);
+  document.getElementById("wishStatus").textContent =
+    "Copied! You can paste it into your chat now.";
+}
+
+async function shareWish() {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title:"My New Year 2027 Wish",
+        text:currentWishText
+      });
+    } catch(e) {}
+  } else {
+    await copyWish();
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch(e) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+}
+
+function downloadWish() {
+  const to = document.getElementById("toName").value.trim();
+  const message = document.getElementById("previewMessage").textContent;
+  const sender = document.getElementById("previewSender").textContent;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+
+  const ctx = canvas.getContext("2d");
+
+  const gradient = ctx.createLinearGradient(0,0,1080,1350);
+  gradient.addColorStop(0,"#211044");
+  gradient.addColorStop(1,"#743b78");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,1080,1350);
+
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#d9b9ff";
+  ctx.font = "bold 34px Arial";
+  ctx.fillText("A NEW CHAPTER BEGINS",540,180);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 76px Arial";
+  ctx.fillText("HAPPY NEW YEAR",540,310);
+
+  ctx.font = "bold 100px Arial";
+  ctx.fillStyle = "#ffc7ef";
+  ctx.fillText("2027",540,425);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 44px Arial";
+  ctx.fillText("Dear " + to,540,555);
+
+  ctx.font = "34px Arial";
+  const textEnd = drawWrappedText(ctx,message,540,665,820,52);
+
+  ctx.font = "30px Arial";
+  ctx.fillStyle = "#e8d7ff";
+  ctx.fillText(sender,540,Math.max(1010,textEnd+65));
+
+  ctx.fillStyle = "#d7c5e9";
+  ctx.font = "22px Arial";
+  ctx.fillText("© 2026–2027 All Rights Reserved.",540,1150);
+  ctx.font = "20px Arial";
+  ctx.fillText("Originally created by @Itz_NightNinja (Archit)",540,1190);
+
+  ctx.font = "18px Arial";
+  ctx.fillText("Created using the original website by @Itz_NightNinja.",540,1230);
+
+  const link = document.createElement("a");
+  link.download = "New-Year-2027-Wish.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight) {
+  const words = text.split(/\s+/);
+  let line = "";
+  let currentY = y;
+
+  for (const word of words) {
+    const test = line ? line + " " + word : word;
+
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line,x,currentY);
+      line = word;
+      currentY += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+
+  if (line) ctx.fillText(line,x,currentY);
+  return currentY;
+}
+
+const predictions = [
+  "There will be a day when you get so much done that even you will be surprised. Try to make that happen more than once.",
+
+  "Someone you haven't spoken to in a while might suddenly pop up. It could turn into a surprisingly nice conversation.",
+
+  "You'll probably make a plan to become more organised. Whether you actually follow it is a different story.",
+
+  "A small opportunity could turn into something bigger if you don't ignore it. So maybe say yes to something new.",
+
+  "At some point, you'll laugh so hard at something completely silly that you'll forget what was bothering you.",
+
+  "You'll discover a new interest, hobby or skill. Your free time might not be so free anymore.",
+
+  "There will be at least one day when everything goes right for no particular reason. Enjoy that day properly.",
+
+  "You'll spend time looking for something that was right in front of you. Some things never change.",
+
+  "A decision you've been putting off will finally get made. And honestly, you'll feel much better afterwards.",
+
+  "You'll have a moment when you realise how much you've changed since last year. Give yourself some credit.",
+
+  "You'll say you're going to sleep early, then somehow end up awake much later than planned.",
+
+  "One of your random ideas might actually work out. Not every strange thought is a bad idea.",
+
+  "Your to-do list will keep getting longer, but somehow you'll still convince yourself that tomorrow is the perfect day to start.",
+
+  "You'll open your phone for just two minutes and suddenly half an hour will be gone. Classic.",
+
+  "2027 might finally be the year you stop postponing everything. Or maybe you'll start working on that next Monday.",
+
+  "You'll make a very detailed plan, feel productive after writing it, and then forget to actually do it.",
+
+  "Your biggest achievement this year might be completing something you have been putting off since 2026.",
+
+  "You'll promise yourself that you'll stop procrastinating. The crystal ball would like to remind you that it has heard this before.",
+
+  "There is a strong chance that you'll finish an entire series before finishing the one important task you planned to do.",
+
+  "You'll spend more time deciding what to do than actually doing it. At least you'll be very well prepared."
+];
+
+const titles = [
+  "A Year of Unexpected Good Things",
+  "The Quiet Comeback",
+  "The Plot Twist of 2027",
+  "Making Things Happen",
+  "The Professional Procrastinator",
+  "CEO of I'll Do It Tomorrow",
+  "A Little More Luck, A Lot More Growth",
+  "The Master of Last-Minute Plans"
+];
+
+function startPredictions() {
+  currentPredictions = [...predictions]
+    .sort(() => Math.random() - 0.5)
+    .slice(0,5);
+
+  predictionIndex = 0;
+  finalPredictionTitle = "";
+
+  document.getElementById("predictionIntro").classList.add("hidden");
+  document.getElementById("predictionBox").style.display = "block";
+  document.getElementById("finalResult").classList.add("hidden");
+
+  const button = document.getElementById("nextPrediction");
+  button.classList.remove("hidden");
+  button.textContent = "Show me the next one";
+
+  showPrediction();
+}
+
+function showPrediction() {
+  const number = predictionIndex + 1;
+
+  document.getElementById("predictionCounter").textContent =
+    "A little prediction · " + number + " of 5";
+
+  document.getElementById("predictionText").textContent =
+    "Let's see what the crystal ball says...";
+
+  document.getElementById("progressBar").style.width =
+    (number * 20) + "%";
+
+  const button = document.getElementById("nextPrediction");
+  button.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById("predictionText").textContent =
+      currentPredictions[predictionIndex];
+
+    button.disabled = false;
+    button.textContent =
+      predictionIndex === 4
+        ? "See my 2027 result"
+        : "Show me the next one";
+  },1000);
+}
+
+function nextPrediction() {
+  if (predictionIndex < 4) {
+    predictionIndex++;
+    showPrediction();
+  } else {
+    document.getElementById("nextPrediction").classList.add("hidden");
+    document.getElementById("finalResult").classList.remove("hidden");
+
+    finalPredictionTitle =
+      titles[Math.floor(Math.random() * titles.length)];
+
+    document.getElementById("finalTitle").textContent =
+      finalPredictionTitle;
+  }
+}
+
+async function sharePredictions() {
+  const text =
+    "MY 2027 PREDICTIONS\n\n" +
+    currentPredictions.map((p,i) => (i+1) + ". " + p).join("\n\n") +
+    "\n\nMy 2027 title: " + finalPredictionTitle +
+    "\n\n© 2026–2027 All Rights Reserved." +
+    "\nOriginally created by @Itz_NightNinja (Archit)." +
+    "\nPredictions generated using the original website by @Itz_NightNinja.";
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title:"My 2027 Predictions",
+        text:text
+      });
+    } catch(e) {}
+  } else {
+    await copyText(text);
+    alert("Your predictions have been copied!");
+  }
+}
+</script>
+
+</body>
+</html>
