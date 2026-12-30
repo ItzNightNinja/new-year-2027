@@ -576,9 +576,8 @@ function createWish() {
     message + "\n\n" +
     (from ? "Take care, " + from : "Wishing you the best!") +
     "\n\n© 2026–2027 All Rights Reserved." +
-    "\nOriginally created by @Itz_NightNinja (Archit)." +
-    "\nThis wish was created using the original website by @Itz_NightNinja.";
-
+    "\nWebsite created by @Itz_NightNinja." +
+    
   document.getElementById("wishPreview").style.display = "block";
   document.getElementById("wishActions").classList.remove("hidden");
   document.getElementById("wishStatus").textContent =
@@ -824,9 +823,8 @@ async function sharePredictions() {
     currentPredictions.map((p,i) => (i+1) + ". " + p).join("\n\n") +
     "\n\nMy 2027 title: " + finalPredictionTitle +
     "\n\n© 2026–2027 All Rights Reserved." +
-    "\nOriginally created by @Itz_NightNinja (Archit)." +
-    "\nPredictions generated using the original website by @Itz_NightNinja.";
-
+    "\nOriginally created by @Itz_NightNinja." +
+   
   if (navigator.share) {
     try {
       await navigator.share({
