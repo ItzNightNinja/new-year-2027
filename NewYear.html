@@ -450,7 +450,7 @@ footer strong {color:var(--accent)}
 
     <div class="credit">
       © 2026–2027 All Rights Reserved.<br>
-      This wish was created using the original website by @Itz_NightNinja.
+      Created using the original website by @Itz_NightNinja.
     </div>
   </div>
 
@@ -516,7 +516,7 @@ footer strong {color:var(--accent)}
 </main>
 
 <footer>
-  Made by <strong>@Itz_NightNinja (Archit)</strong><br>
+  Made by <strong>@Itz_NightNinja</strong><br>
   © 2026–2027 All Rights Reserved.<br>
   Made for 2027
 </footer>
@@ -576,8 +576,9 @@ function createWish() {
     message + "\n\n" +
     (from ? "Take care, " + from : "Wishing you the best!") +
     "\n\n© 2026–2027 All Rights Reserved." +
-    "\nWebsite created by @Itz_NightNinja." +
-    
+    "\nOriginally created by @Itz_NightNinja (Archit)." +
+    "\nThis wish was created using the original website by @Itz_NightNinja.";
+
   document.getElementById("wishPreview").style.display = "block";
   document.getElementById("wishActions").classList.remove("hidden");
   document.getElementById("wishStatus").textContent =
@@ -670,7 +671,7 @@ function downloadWish() {
   ctx.font = "22px Arial";
   ctx.fillText("© 2026–2027 All Rights Reserved.",540,1150);
   ctx.font = "20px Arial";
-  ctx.fillText("Originally created by @Itz_NightNinja",540,1190);
+  ctx.fillText("Originally created by @Itz_NightNinja (Archit)",540,1190);
 
   ctx.font = "18px Arial";
   ctx.fillText("Created using the original website by @Itz_NightNinja.",540,1230);
@@ -823,8 +824,9 @@ async function sharePredictions() {
     currentPredictions.map((p,i) => (i+1) + ". " + p).join("\n\n") +
     "\n\nMy 2027 title: " + finalPredictionTitle +
     "\n\n© 2026–2027 All Rights Reserved." +
-    "\nOriginally created by @Itz_NightNinja." +
-   
+    "\nOriginally created by @Itz_NightNinja (Archit)." +
+    "\nPredictions generated using the original website by @Itz_NightNinja.";
+
   if (navigator.share) {
     try {
       await navigator.share({
